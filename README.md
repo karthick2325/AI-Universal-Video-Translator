@@ -2,11 +2,15 @@
 
 **Breaking Language Barriers Through AI-Powered Video Translation and Dubbing**
 
-An AI-powered multilingual video translation and dubbing application built using Python and Streamlit. The application converts spoken content in videos into a selected target language while preserving the original video.
+An AI-powered multilingual video translation and dubbing application built using Python and Streamlit. It converts spoken content in videos into a selected target language while preserving the original video.
 
 <p align="center">
 
-**GitHub Repository:** [AI Universal Video Translator](https://github.com/karthick2325/AI-Universal-Video-Translator)
+**🚀 Live Application:**  
+https://ai-universal-video-translator.streamlit.app/
+
+**💻 GitHub Repository:**  
+https://github.com/karthick2325/AI-Universal-Video-Translator
 
 </p>
 
@@ -14,25 +18,30 @@ An AI-powered multilingual video translation and dubbing application built using
 
 ## 🚀 Project Overview
 
-AI Universal Video Translator is designed to make video content accessible across different languages.
+AI Universal Video Translator makes video content accessible across different languages.
 
 The application combines Automatic Speech Recognition (ASR), AI-powered translation, speaker diarization, voice characteristic analysis, multilingual Text-to-Speech (TTS), and audio-video synchronization to generate translated videos.
 
-Users can upload a video, select a supported target language, and generate a dubbed video with AI-generated speech.
+Users can upload a video, select a supported target language, and generate a dubbed video using AI-generated speech.
+
+## 🖥️ Application Preview
+
+<img width="1364" height="681" alt="OUTPUT" src="https://github.com/user-attachments/assets/1bea2836-b2cd-4dcf-b767-49fcb5157a53" />
+
 
 ## ✨ Key Features
 
 - **Video Upload:** Upload video files for translation.
-- **Automatic Speech Recognition:** Extract speech and generate transcripts using Faster-Whisper.
+- **Automatic Speech Recognition:** Generate transcripts using Faster-Whisper.
 - **Language Detection:** Identify the original spoken language.
 - **AI-Powered Translation:** Translate speech using Google Gemini.
 - **Speaker Diarization:** Identify multiple speakers using Pyannote Audio.
-- **Voice Characteristic Analysis:** Analyze speaker voice characteristics.
+- **Voice Analysis:** Analyze speaker voice characteristics.
 - **Voice Selection:** Select approximate male-sounding or female-sounding voices.
 - **Multilingual Text-to-Speech:** Generate translated speech using Piper TTS.
-- **Audio Synchronization:** Align generated speech with the original video timeline.
-- **Subtitle Generation:** Generate subtitles for translated speech.
-- **Video Processing:** Merge translated audio with the original video using FFmpeg.
+- **Audio Synchronization:** Align generated speech with the video timeline.
+- **Subtitle Generation:** Generate translated subtitles.
+- **Video Processing:** Combine translated audio with the original video using FFmpeg.
 - **Video Download:** Download the final translated video.
 
 ## 🛠️ Technology Stack
@@ -88,16 +97,16 @@ AI-Universal-Video-Translator/
 
 1. Upload a video.
 2. Select the target language.
-3. Extract audio from the uploaded video.
-4. Transcribe the original speech.
-5. Detect the source language.
-6. Translate the transcript into the selected language.
-7. Identify speakers using speaker diarization.
-8. Analyze speaker voice characteristics.
-9. Generate translated speech using available voice models.
-10. Synchronize generated speech with the video timeline.
+3. Extract audio using FFmpeg.
+4. Convert speech into text using Faster-Whisper.
+5. Detect the original language.
+6. Translate the transcript using Google Gemini.
+7. Identify speakers using Pyannote Audio.
+8. Analyze voice characteristics using Parselmouth.
+9. Generate translated speech using Piper TTS.
+10. Synchronize the generated audio with the video timeline.
 11. Generate translated subtitles.
-12. Merge translated audio with the original video.
+12. Combine translated audio with the original video.
 13. Download the final translated video.
 
 ## ⚙️ Installation and Setup
@@ -173,8 +182,8 @@ streamlit run app.py
 
 AI Universal Video Translator
 
-- **GitHub Profile:** [github.com/karthick2325](https://github.com/karthick2325)
-- **Project Repository:** [AI Universal Video Translator](https://github.com/karthick2325/AI-Universal-Video-Translator)
+- **GitHub Profile:** https://github.com/karthick2325
+- **Live Application:** https://ai-universal-video-translator.streamlit.app/
 
 ## 📌 Project Status
 
