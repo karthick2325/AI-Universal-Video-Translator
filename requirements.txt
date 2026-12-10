@@ -1,3 +1,4 @@
+
 streamlit
 python-dotenv
 faster-whisper
@@ -5,3 +6,5 @@ av==18.1.0
 soundfile
 torch
 pyannote.audio
+praat-parselmouth
+piper-tts
