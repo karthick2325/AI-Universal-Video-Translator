@@ -4,3 +4,4 @@ faster-whisper
 av==18.1.0
 soundfile
 torch
+pyannote.audio
