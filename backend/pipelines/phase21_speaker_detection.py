@@ -1,9 +1,9 @@
-﻿import json
+﻿
+import json
 from pathlib import Path
 
 import soundfile as sf
 import torch
-from huggingface_hub import scan_cache_dir
 from pyannote.audio import Pipeline
 
 
@@ -15,6 +15,21 @@ def detect_speakers(audio_path, output_path):
         raise FileNotFoundError(audio_path)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    # Load Pyannote model directly from the project directory
+    project_root = Path(__file__).resolve().parents[2]
+
+    model_path = (
+        project_root
+        / "ai_models"
+        / "speaker_diarization"
+        / "speaker-diarization-community-1"
+    )
+
+    if not (model_path / "config.yaml").is_file():
+        raise FileNotFoundError(
+            f"Pyannote model configuration not found: {model_path}"
+        )
 
     audio, sample_rate = sf.read(
         str(audio_path),
@@ -28,24 +43,12 @@ def detect_speakers(audio_path, output_path):
 
     waveform = torch.from_numpy(audio)
 
-    cache = scan_cache_dir()
-
-    repo = next(
-        (
-            item for item in cache.repos
-            if item.repo_id == "pyannote/speaker-diarization-community-1"
-        ),
-        None
-    )
-
-    if repo is None:
-        raise RuntimeError("Local Pyannote speaker model not found.")
-
-    model_path = Path(
-        list(repo.revisions)[0].snapshot_path
-    )
+    print(f"Loading local Pyannote model: {model_path}")
 
     pipeline = Pipeline.from_pretrained(str(model_path))
+
+    if pipeline is None:
+        raise RuntimeError("Failed to load local Pyannote model.")
 
     result = pipeline({
         "waveform": waveform,

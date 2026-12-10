@@ -96,3 +96,5 @@ test_*.py
 check_*.py
 audit_*.py
 inspect_*.py
+!ai_models/speaker_diarization/
+!ai_models/speaker_diarization/**
