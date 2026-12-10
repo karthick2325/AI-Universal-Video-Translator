@@ -11,3 +11,5 @@ piper-tts
 
 transformers==5.26.0
 sentencepiece==0.2.3
+
+google-genai
