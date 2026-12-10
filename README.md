@@ -1,43 +1,56 @@
 # 🌍 AI Universal Video Translator
 
-An AI-powered multilingual video translation and dubbing application built using Python and Streamlit. Upload a video, select your target language, and generate a translated video with AI-generated speech.
+**Breaking Language Barriers Through AI-Powered Video Translation and Dubbing**
+
+An AI-powered multilingual video translation and dubbing application built using Python and Streamlit. The application converts spoken content in videos into a selected target language while preserving the original video.
+
+<p align="center">
+
+**GitHub Repository:** [AI Universal Video Translator](https://github.com/karthick2325/AI-Universal-Video-Translator)
+
+</p>
+
+---
 
 ## 🚀 Project Overview
 
-AI Universal Video Translator converts spoken content in videos into another language while preserving the original video.
+AI Universal Video Translator is designed to make video content accessible across different languages.
 
-The system combines speech recognition, AI translation, speaker diarization, voice analysis, text-to-speech generation, and audio-video synchronization.
+The application combines Automatic Speech Recognition (ASR), AI-powered translation, speaker diarization, voice characteristic analysis, multilingual Text-to-Speech (TTS), and audio-video synchronization to generate translated videos.
+
+Users can upload a video, select a supported target language, and generate a dubbed video with AI-generated speech.
 
 ## ✨ Key Features
 
-- **Video Upload:** Upload videos for translation.
-- **Speech Recognition:** Extract speech and generate transcripts using Faster-Whisper.
-- **Automatic Language Detection:** Identify the original spoken language.
-- **AI Translation:** Translate speech using Gemini.
-- **Speaker Detection:** Identify multiple speakers using Pyannote.
-- **Voice Analysis:** Analyze speaker voice characteristics.
-- **Gender-based Voice Selection:** Approximate male-sounding and female-sounding voices.
-- **AI Text-to-Speech:** Generate translated speech using Piper TTS.
-- **Audio Synchronization:** Synchronize generated speech with the original video timeline.
+- **Video Upload:** Upload video files for translation.
+- **Automatic Speech Recognition:** Extract speech and generate transcripts using Faster-Whisper.
+- **Language Detection:** Identify the original spoken language.
+- **AI-Powered Translation:** Translate speech using Google Gemini.
+- **Speaker Diarization:** Identify multiple speakers using Pyannote Audio.
+- **Voice Characteristic Analysis:** Analyze speaker voice characteristics.
+- **Voice Selection:** Select approximate male-sounding or female-sounding voices.
+- **Multilingual Text-to-Speech:** Generate translated speech using Piper TTS.
+- **Audio Synchronization:** Align generated speech with the original video timeline.
 - **Subtitle Generation:** Generate subtitles for translated speech.
-- **Video Export:** Merge translated audio with the original video.
-- **Download:** Download the final translated video.
+- **Video Processing:** Merge translated audio with the original video using FFmpeg.
+- **Video Download:** Download the final translated video.
 
 ## 🛠️ Technology Stack
 
 | Category | Technologies |
 |---|---|
-| Programming Language | Python |
+| Programming Language | Python 3.12 |
 | Frontend | Streamlit |
 | Speech Recognition | Faster-Whisper |
-| Translation | Google Gemini |
+| AI Translation | Google Gemini |
 | Speaker Diarization | Pyannote Audio |
 | Voice Analysis | Parselmouth |
 | Text-to-Speech | Piper TTS |
-| Audio / Video Processing | FFmpeg |
-| Version Control | Git & GitHub |
+| Audio Processing | Wave, NumPy |
+| Video Processing | FFmpeg |
+| Version Control | Git, GitHub |
 
-## 📂 Project Structure
+## 🏗️ Project Architecture
 
 ```text
 AI-Universal-Video-Translator/
@@ -46,6 +59,8 @@ AI-Universal-Video-Translator/
 ├── config.py
 ├── requirements.txt
 ├── README.md
+│
+├── frontend/
 │
 ├── backend/
 │   ├── pipelines/
@@ -57,15 +72,33 @@ AI-Universal-Video-Translator/
 │   ├── translation/
 │   └── text_to_speech/
 │
-├── frontend/
 ├── uploads/
 ├── extracted_audio/
 ├── transcripts/
 ├── translated_text/
 ├── translated_audio/
 ├── subtitles/
-└── output_videos/
+├── output_videos/
+│
+└── archive/
+    └── development_scripts/
 ```
+
+## 🔄 Application Workflow
+
+1. Upload a video.
+2. Select the target language.
+3. Extract audio from the uploaded video.
+4. Transcribe the original speech.
+5. Detect the source language.
+6. Translate the transcript into the selected language.
+7. Identify speakers using speaker diarization.
+8. Analyze speaker voice characteristics.
+9. Generate translated speech using available voice models.
+10. Synchronize generated speech with the video timeline.
+11. Generate translated subtitles.
+12. Merge translated audio with the original video.
+13. Download the final translated video.
 
 ## ⚙️ Installation and Setup
 
@@ -75,7 +108,7 @@ AI-Universal-Video-Translator/
 git clone https://github.com/karthick2325/AI-Universal-Video-Translator.git
 ```
 
-### 2. Open the Project Folder
+### 2. Navigate to the Project Folder
 
 ```bash
 cd AI-Universal-Video-Translator
@@ -87,7 +120,7 @@ cd AI-Universal-Video-Translator
 python -m venv .venv
 ```
 
-### 4. Activate the Environment (Windows)
+### 4. Activate the Virtual Environment (Windows)
 
 ```powershell
 .venv\Scripts\activate
@@ -101,13 +134,13 @@ pip install -r requirements.txt
 
 ### 6. Configure API Credentials
 
-Configure your Gemini API key using the environment variable or secrets configuration expected by the application.
+Configure your Gemini API key using the environment variable or Streamlit secrets configuration expected by the application.
 
 Never upload API keys or `.env` files to GitHub.
 
 ### 7. Install FFmpeg
 
-Install FFmpeg and ensure that it is available in your system PATH.
+Install FFmpeg and configure it in your system PATH.
 
 ### 8. Run the Application
 
@@ -115,37 +148,24 @@ Install FFmpeg and ensure that it is available in your system PATH.
 streamlit run app.py
 ```
 
-## 🔄 Application Workflow
-
-1. Upload a video.
-2. Select the target language.
-3. Extract audio from the video.
-4. Transcribe the original speech.
-5. Detect the source language.
-6. Translate the transcript.
-7. Identify speakers and analyze their voices.
-8. Generate translated speech using available voices.
-9. Synchronize the generated audio.
-10. Merge translated audio with the original video.
-11. Download the final translated video.
-
-## 🔐 Requirements
+## 🔐 System Requirements
 
 - Python 3.12
 - FFmpeg
 - Gemini API credentials
-- Compatible speech recognition and diarization models
-- Piper voice models for the selected target language
-- Sufficient RAM and storage for AI model processing
+- Compatible speech recognition models
+- Compatible speaker diarization models
+- Piper voice models for supported target languages
+- Sufficient RAM and disk storage for AI model processing
 
 ## ⚠️ Important Notes
 
-- AI model weights and voice models are not included in this GitHub repository.
+- AI model weights and voice models are not included in this repository.
 - Required models must be downloaded and configured separately.
-- Gemini translation requires an internet connection and API access.
+- Gemini translation requires internet connectivity and API access.
 - Speaker voice classification is approximate and based on acoustic characteristics.
-- Available target languages depend on the installed voice models.
-- Cloud deployment may require additional memory and storage resources.
+- Available target languages depend on installed voice models.
+- Cloud deployment may require additional memory, processing capacity, and storage.
 
 ## 👨‍💻 Developer
 
@@ -153,12 +173,21 @@ streamlit run app.py
 
 AI Universal Video Translator
 
-GitHub: https://github.com/karthick2325
+- **GitHub Profile:** [github.com/karthick2325](https://github.com/karthick2325)
+- **Project Repository:** [AI Universal Video Translator](https://github.com/karthick2325/AI-Universal-Video-Translator)
 
 ## 📌 Project Status
 
-Development and integration in progress.
+**Development and Integration in Progress**
+
+The application is under active development, with ongoing improvements to multilingual support, speaker-aware dubbing, synchronization, and deployment.
 
 ---
 
-**AI Universal Video Translator – Breaking Language Barriers Through AI.**
+<p align="center">
+
+**🌍 AI Universal Video Translator**
+
+*Breaking Language Barriers Through AI.*
+
+</p>
