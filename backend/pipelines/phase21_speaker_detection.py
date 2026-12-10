@@ -1,10 +1,4 @@
-﻿
-import os
-
-os.environ["HF_HUB_OFFLINE"] = "1"
-os.environ["TRANSFORMERS_OFFLINE"] = "1"
-
-import json
+﻿import json
 from pathlib import Path
 
 import soundfile as sf
