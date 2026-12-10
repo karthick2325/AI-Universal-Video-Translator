@@ -60,13 +60,12 @@ VOICE_REGISTRY = {
         },
     },
     "Tamil": {
-        "male_voice": {
-            "model": TTS_MODEL_DIR / "tamil" / "ta_IN-rasa_male-medium.onnx",
-            "config": TTS_MODEL_DIR / "tamil" / "ta_IN-rasa_male-medium.onnx.json",
-        },
         "female_voice": {
             "model": TTS_MODEL_DIR / "tamil" / "ta_IN-rasa_female-medium.onnx",
             "config": TTS_MODEL_DIR / "tamil" / "ta_IN-rasa_female-medium.onnx.json",
+            "repo_id": "tinisoft/piper-ta_IN-rasa_female-medium",
+            "model_filename": "ta_IN-rasa_female-medium.onnx",
+            "config_filename": "ta_IN-rasa_female-medium.onnx.json",
         },
     },
     "Hindi": {
@@ -113,17 +112,61 @@ def get_translation_code(language):
 
 
 def get_available_voices(language):
-    voices = VOICE_REGISTRY.get(language, {})
+    from huggingface_hub import hf_hub_download
 
-    return {
-        voice_name: details
-        for voice_name, details in voices.items()
-        if details["model"].is_file()
-        and details["config"].is_file()
-    }
+    voices = VOICE_REGISTRY.get(language, {})
+    available_voices = {}
+
+    for voice_name, details in voices.items():
+        model_path = details["model"]
+        config_path = details["config"]
+
+        # First, check whether the model already exists locally
+        if model_path.is_file() and config_path.is_file():
+            available_voices[voice_name] = {
+                **details,
+                "model": model_path,
+                "config": config_path,
+            }
+            continue
+
+        # Download missing models from Hugging Face
+        repo_id = details.get("repo_id")
+
+        if repo_id:
+            try:
+                model_path.parent.mkdir(parents=True, exist_ok=True)
+
+                downloaded_model = hf_hub_download(
+                    repo_id=repo_id,
+                    filename=details["model_filename"],
+                    local_dir=str(model_path.parent),
+                )
+
+                downloaded_config = hf_hub_download(
+                    repo_id=repo_id,
+                    filename=details["config_filename"],
+                    local_dir=str(config_path.parent),
+                )
+
+                downloaded_model = Path(downloaded_model)
+                downloaded_config = Path(downloaded_config)
+
+                if downloaded_model.is_file() and downloaded_config.is_file():
+                    available_voices[voice_name] = {
+                        **details,
+                        "model": downloaded_model,
+                        "config": downloaded_config,
+                    }
+
+            except Exception as error:
+                print(
+                    f"Voice download failed for {language} - "
+                    f"{voice_name}: {error}"
+                )
+
+    return available_voices
 
 
 def is_tts_available(language):
     return bool(get_available_voices(language))
-
-
