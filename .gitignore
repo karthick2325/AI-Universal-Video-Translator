@@ -1,0 +1,97 @@
+
+# ==========================================
+# PYTHON CACHE
+# ==========================================
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# ==========================================
+# VIRTUAL ENVIRONMENTS
+# ==========================================
+.venv/
+venv/
+env/
+.venv_diarization/
+
+# ==========================================
+# ENVIRONMENT VARIABLES & SECRETS
+# ==========================================
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# ==========================================
+# IDE & OS FILES
+# ==========================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ==========================================
+# PROJECT BACKUPS
+# ==========================================
+project_backup_phase22/
+app_before_default_voice.py
+*.bak
+*.old
+
+# ==========================================
+# GENERATED MEDIA FILES
+# ==========================================
+uploads/*
+!uploads/.gitkeep
+
+extracted_audio/*
+!extracted_audio/.gitkeep
+
+transcripts/*
+!transcripts/.gitkeep
+
+translated_text/*
+!translated_text/.gitkeep
+
+translated_audio/*
+!translated_audio/.gitkeep
+
+subtitles/*
+!subtitles/.gitkeep
+
+output_videos/*
+!output_videos/.gitkeep
+
+speaker_data/
+
+# ==========================================
+# AI MODEL WEIGHTS
+# ==========================================
+ai_models/*
+
+!ai_models/speech_recognition/
+!ai_models/translation/
+!ai_models/text_to_speech/
+
+ai_models/speech_recognition/*
+ai_models/translation/*
+ai_models/text_to_speech/*
+
+!ai_models/speech_recognition/.gitkeep
+!ai_models/translation/.gitkeep
+!ai_models/text_to_speech/.gitkeep
+
+# ==========================================
+# LOG FILES
+# ==========================================
+*.log
+# Backup and old versions
+backend/pipelines/*_before_*.py
+backend/services/*_before_*.py
+backend/services/language_registry_before_*.py
+# Development test scripts
+test_*.py
+check_*.py
+audit_*.py
+inspect_*.py
