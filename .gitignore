@@ -65,6 +65,7 @@ output_videos/*
 
 speaker_data/
 
+
 # ==========================================
 # AI MODEL WEIGHTS
 # ==========================================
@@ -77,10 +78,10 @@ ai_models/*
 ai_models/speech_recognition/*
 ai_models/translation/*
 
-
 !ai_models/speech_recognition/.gitkeep
 !ai_models/translation/.gitkeep
 !ai_models/text_to_speech/.gitkeep
+
 
 # ==========================================
 # LOG FILES
