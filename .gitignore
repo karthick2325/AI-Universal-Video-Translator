@@ -76,7 +76,7 @@ ai_models/*
 
 ai_models/speech_recognition/*
 ai_models/translation/*
-ai_models/text_to_speech/*
+
 
 !ai_models/speech_recognition/.gitkeep
 !ai_models/translation/.gitkeep
